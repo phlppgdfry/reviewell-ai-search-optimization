@@ -1,7 +1,7 @@
 {
   "name": "reviewell-ai-search-optimization",
   "version": "1.0.0",
-  "description": "Reviewell AI Visibility & Growth Intelligence Platform — Profound AEO/GEO Toolkit, 14-Node Autonomous AEO Agent, and Profound University 4-Certification Portfolio",
+  "description": "Reviewell AI Visibility & Growth Intelligence Platform \u2014 Profound AEO/GEO Toolkit, 14-Node Autonomous AEO Agent, and Profound University 4-Certification Portfolio",
   "private": false,
   "type": "module",
   "bin": {
@@ -33,5 +33,9 @@
     "mcp"
   ],
   "author": "Philippe Godfroy <info@reviewell.com> (https://www.reviewell.com)",
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "@hono/node-server": "^2.1.3",
+    "zod": "^4.6.6"
+  }
 }
