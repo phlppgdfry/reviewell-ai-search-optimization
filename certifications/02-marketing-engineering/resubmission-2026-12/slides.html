@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reviewell — From review case to citable answer</title>
+<style>
+  :root { --ink:#14161a; --muted:#5d6470; --line:#e3e6ea; --accent:#1f6feb; --warn:#b54708; --ok:#067647; --bg:#fbfbfa; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:18px/1.45 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  .slide { display:none; position:absolute; inset:0; padding:56px 72px 64px; }
+  .slide.on { display:flex; flex-direction:column; }
+  h1 { font-size:44px; line-height:1.1; margin:0 0 14px; letter-spacing:-.02em; }
+  h2 { font-size:32px; margin:0 0 22px; letter-spacing:-.01em; }
+  .kicker { color:var(--accent); font-weight:600; text-transform:uppercase; font-size:13px; letter-spacing:.12em; margin-bottom:10px; }
+  .lead { font-size:22px; color:var(--muted); max-width:900px; }
+  table { border-collapse:collapse; width:100%; font-size:17px; }
+  th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+  tr.pick td { background:#eef4ff; font-weight:600; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:40px; flex:1; }
+  .box { border:1px solid var(--line); border-radius:12px; padding:20px 22px; background:#fff; }
+  .box h3 { margin:0 0 10px; font-size:16px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  ol { margin:0; padding-left:22px; } li { margin:3px 0; }
+  .hidden { color:var(--warn); font-weight:600; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:1px 7px; border-radius:6px; margin-left:6px; vertical-align:2px; }
+  .rule { background:#e7f6ec; color:var(--ok); } .judg { background:#fff1e6; color:var(--warn); }
+  .flow { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:15px; }
+  .node { border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px 12px; min-width:150px; }
+  .node b { display:block; font-size:14px; } .node code { font-size:12px; color:var(--muted); }
+  .node.gate { border-color:var(--warn); } .node.human { border-color:var(--accent); background:#eef4ff; }
+  .arrow { color:var(--muted); }
+  .big { font-size:30px; line-height:1.35; max-width:1050px; }
+  .foot { position:absolute; bottom:22px; left:72px; right:72px; display:flex; justify-content:space-between; color:var(--muted); font-size:13px; }
+  .trap { border-left:4px solid var(--warn); padding:8px 14px; margin:0 0 12px; background:#fff; }
+  .trap b { display:block; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size:.9em; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="kicker">Marketing Engineering · Philippe Godfroy · Reviewell BV</div>
+  <h1>Every review case teaches us an answer.<br>We were throwing those answers away.</h1>
+  <p class="lead">The workflow: a business asks Reviewell whether a Google review can be removed. We assess it against Google's policy and file it. This talk is about what that workflow actually contains, and the step nobody was doing.</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Problem identification</div>
+  <h2>Why this workflow, and not the others</h2>
+  <table>
+    <tr><th>Candidate workflow</th><th>Frequency</th><th>Complexity</th><th>Impact if systemised</th><th>Verdict</th></tr>
+    <tr class="pick"><td>Review case intake → assessment → filing</td><td>Every case, every week</td><td>High: policy judgment, evidence, follow-up</td><td>Consistency of assessments + a content engine as a by-product</td><td>Chosen</td></tr>
+    <tr><td>Monthly blog / FAQ writing</td><td>Monthly</td><td>Low</td><td>Generic content, disconnected from real questions</td><td>Absorbed by the chosen one</td></tr>
+    <tr><td>Client status updates</td><td>Per case</td><td>Low</td><td>Already solved: 90-day status link per case</td><td>Done</td></tr>
+    <tr><td>Invoicing &amp; payment follow-up</td><td>Weekly</td><td>Low, mostly rules</td><td>Time saved, nothing new becomes possible</td><td>Not worth an agent</td></tr>
+  </table>
+  <p class="lead" style="margin-top:24px">What becomes possible: every anonymised case pattern becomes a public, citable answer. By hand, nobody had time to do that, so it never happened.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Decomposition</div>
+  <h2>How it sounds vs. what it actually is</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>How it sounds in a meeting: 3 steps</h3>
+      <ol>
+        <li>Customer sends the review</li>
+        <li>We check Google's policy</li>
+        <li>We file the removal request</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>What it is when you watch it: 12 steps</h3>
+      <ol>
+        <li>Intake arrives (review link + reason, often free text)</li>
+        <li class="hidden">Duplicate check: is this review or business already an open case?</li>
+        <li class="hidden">Snapshot the review now: text, date, rating, reviewer profile, before it changes or disappears</li>
+        <li class="hidden">Look at the reviewer, not only the review: other reviews, timing, spikes</li>
+        <li>Map to one exact Google policy category</li>
+        <li class="hidden">Decide what evidence that category needs (and what is NOT enough)</li>
+        <li>Eligible / not eligible / need more information</li>
+        <li>Quote (price rules, volume discount, urgency cut-off)</li>
+        <li>File through Google's channels, log the date</li>
+        <li>Status updates to the client</li>
+        <li class="hidden">Repost watch after the outcome (guarantee window)</li>
+        <li class="hidden">Turn the anonymised pattern into a public answer. Never happened.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Decomposition</div>
+  <h2>"Check Google's policy" is really five operations</h2>
+  <table>
+    <tr><th>Compressed verb</th><th>What it expands into</th><th>Type</th></tr>
+    <tr><td rowspan="5"><b>"Check policy"</b></td><td>Read the review and strip anything personal before anyone else sees it</td><td><span class="tag rule">RULE</span></td></tr>
+    <tr><td>Pick one category: fake engagement, conflict of interest, off-topic, personal information / harassment, offensive content</td><td><span class="tag judg">JUDGMENT</span></td></tr>
+    <tr><td>Test the claim against what that category needs. "Not in our CRM" alone does not prove fake engagement. A name alone does not prove a personal-information violation.</td><td><span class="tag judg">JUDGMENT</span></td></tr>
+    <tr><td>Check the reviewer pattern (timing, other reviews, sudden clusters)</td><td><span class="tag rule">RULE</span> + <span class="tag judg">JUDGMENT</span></td></tr>
+    <tr><td>Write down the evidence list the client must supply</td><td><span class="tag rule">RULE</span> per category</td></tr>
+  </table>
+  <p class="lead" style="margin-top:22px">Rules can be automated. Judgment stays with a person, but it can be prepared and made consistent.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Depth path: agent plan</div>
+  <h2>The plan: case pattern → citable answer</h2>
+  <div class="flow">
+    <div class="node"><b>1 · Case closed</b><code>trigger: case.status = closed</code></div><span class="arrow">→</span>
+    <div class="node gate"><b>2 · PII stripper</b><code>case_text → anon_pattern</code></div><span class="arrow">→</span>
+    <div class="node"><b>3 · Policy classifier</b><code>policy_code, evidence_needed</code></div><span class="arrow">→</span>
+    <div class="node"><b>4 · Question builder</b><code>buyer_question (EN/NL)</code></div><span class="arrow">→</span>
+    <div class="node"><b>5 · Dedup vs. library</b><code>answer_library.json</code></div><span class="arrow">→</span>
+    <div class="node"><b>6 · Citation check</b><code>Profound: who is cited?</code></div><span class="arrow">→</span>
+    <div class="node gate"><b>7 · Gap gate</b><code>reviewell_cited = false</code></div><span class="arrow">→</span>
+    <div class="node"><b>8 · Answer writer</b><code>answer_block, evidence_table, faq_jsonld</code></div><span class="arrow">→</span>
+    <div class="node gate"><b>9 · Claim guardrail</b><code>blocks "guaranteed removal"</code></div><span class="arrow">→</span>
+    <div class="node human"><b>10 · Philippe approves</b><code>approve / edit / reject</code></div><span class="arrow">→</span>
+    <div class="node"><b>11 · Publish as PR</b><code>site FAQ + llms.txt</code></div><span class="arrow">→</span>
+    <div class="node"><b>12 · Re-measure in 30 days</b><code>library.last_checked</code></div>
+  </div>
+  <p class="lead" style="margin-top:26px">Three gates stop work early: no gap → stop. Unsafe claim → stop. No human yes → stop.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Depth path: traps</div>
+  <h2>The traps I found, and why each piece is there</h2>
+  <div class="trap"><b>Order matters: PII must be stripped first.</b>If a model sees the raw case before step 2, personal data can leak into a public answer. So the stripper runs before anything else, and the writer never receives the raw text.</div>
+  <div class="trap"><b>Messy data: reasons arrive as free text in Dutch, French and English.</b>The classifier must output one of five fixed codes or "unclear". "Unclear" goes to a person, never to the writer.</div>
+  <div class="trap"><b>Sequences multiply: one business, five reviews, one pattern.</b>Dedup on the policy pattern, not the case. Otherwise we publish five near-identical FAQ entries.</div>
+  <div class="trap"><b>Cold start: no citation baseline for Belgium/Netherlands yet.</b>Our tracked prompts are US English. Step 6 therefore starts as "is Reviewell cited at all", and the 30-day re-measure builds the baseline over time.</div>
+  <div class="trap"><b>Legal tone: we can never promise removal.</b>Google decides. The guardrail rejects any outcome promise before a human even sees it.</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Proof of the first slice</div>
+  <h2>What already runs today</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Built and run in Profound</h3>
+      <ol>
+        <li>Citation Opportunity Qualifier agent: one real run, 2 min, 8 Dutch/Belgian sources checked, 3 rejected as competitors</li>
+        <li>AEO Evidence Monitor agent: one real run, report + action sheet</li>
+        <li>Website fixes live: llms.txt, canonicals, claim corrections (PRs merged, production verified)</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>Not built yet, honestly</h3>
+      <ol>
+        <li>The PII stripper and classifier (steps 2–3)</li>
+        <li>The automatic trigger from a closed case</li>
+        <li>Belgian/Dutch citation tracking (needs a non-US prompt set)</li>
+      </ol>
+      <p style="color:var(--muted);margin-top:14px">First version broke on: no memory between runs, so dedup only works if the previous sheet is passed in. That's why step 5 has an explicit answer library.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">For a stakeholder, in thirty seconds</div>
+  <p class="big">Every case we handle answers a question other business owners are asking right now, often to ChatGPT instead of Google.</p>
+  <p class="big">Until now those answers stayed in our case notes. With this, each closed case becomes a short, anonymous public answer, checked by me, in the same quality every time, without anyone sitting down to write a blog.</p>
+  <p class="big" style="color:var(--accent)">Same work we already do. It now also brings in the next client.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">What I'd still fix</div>
+  <h2>Next steps</h2>
+  <ol style="font-size:22px">
+    <li>Build the PII stripper first and test it on 20 old cases before anything else is automated</li>
+    <li>Add a Belgian/Dutch prompt set so step 6 measures our real market</li>
+    <li>Measure: answers published per month, and how many of those questions cite Reviewell after 30 days</li>
+  </ol>
+</section>
+
+<div class="foot"><span>Reviewell BV · Marketing Engineering resubmission</span><span id="n"></span></div>
+<script>
+  const s=[...document.querySelectorAll('.slide')]; let i=Math.max(0,(parseInt(location.hash.slice(1))||1)-1);
+  const show=()=>{s.forEach((x,k)=>x.classList.toggle('on',k===i)); document.getElementById('n').textContent=(i+1)+' / '+s.length;};
+  addEventListener('keydown',e=>{ if(['ArrowRight','PageDown',' '].includes(e.key)) i=Math.min(i+1,s.length-1); if(['ArrowLeft','PageUp'].includes(e.key)) i=Math.max(i-1,0); show(); });
+  addEventListener('click',()=>{i=Math.min(i+1,s.length-1);show();}); show();
+</script>
+</body>
+</html>
