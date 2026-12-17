@@ -16,8 +16,8 @@
 | # | Certification Track | Level | Submitted Assets | Current evidence status |
 |---|---|---|---|---|
 | 1 | **AEO Foundation** | Beginner | Historical repository materials are not individually attested by the diploma | [Awarded; issuer-verified](https://university.tryprofound.com/diplomas/08c0cfe5-4bea-4843-a9d7-46adcc2de92f), valid through 2027-11-09 |
-| 2 | **Marketing Engineering Concepts** | Beginner | 6-step pipeline, agent demo and video | Receipt email verified: 2026-11-08; awaiting result |
-| 3 | **AEO Analytics** | Intermediate | Historical analytics report and video | Receipt email verified: 2026-11-08; awaiting result |
+| 2 | **Marketing Engineering Concepts** | Beginner | 6-step pipeline, agent demo and video | **Not passed: 60%** (pass 70%), result 2026-11-30. Resubmission package: `02-marketing-engineering/resubmission-2026-12/` |
+| 3 | **AEO Analytics** | Intermediate | Historical analytics report and video | **Not passed: 33%** (pass 70%), result 2026-11-30. Workspace config cleaned 2026-12-17; resubmission package: `03-aeo-analytics/resubmission-2026-12/` |
 | 4 | **Agent Engineering** | Advanced | Historical JSON remains separately labeled for native-import limitations | [Awarded; issuer-verified](https://university.tryprofound.com/diplomas/247c8455-46b8-4af5-8462-a0ba0e37813a), valid through 2027-11-09 |
 
 ---
