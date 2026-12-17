@@ -1,5 +1,9 @@
 # Maandelijkse AI-check (gratis, ±30 min)
 
+> **Automatisch sinds 17 dec 2026.** reviewell.com stelt deze 10 vragen elke maandag om 05:00 UTC aan ChatGPT (gpt-5.4-mini + web search), Gemini (gemini-3.6-flash + Google Search) en Perplexity (sonar), via de Vercel AI Gateway. Per antwoord: genoemd/geciteerd, welke reviewell.com-pagina, top-bronnen. Opslag: Supabase-tabel `ai_visibility_checks`; resultaat deze week vs vorige week staat in de maandagmail (SEO-rapport). Code: `reviewell-removal` `lib/aiVisibility.ts`, cron `/api/cron/ai-visibility`. Kost ±€2 per maand.
+> **Nulmeting 17 dec 2026:** 30 antwoorden, 0× genoemd, 0× geciteerd. Meest geciteerd: support.google.com, onlinereputation.services, truereview.co, remove-review.com, netclearer.eu, youtube.com.
+> De API-antwoorden zijn een benadering van de apps (geen geheugen, geen login, locatie BE). De handmatige check hieronder blijft nuttig als steekproef in de echte apps en voor het Google AI-overzicht, bv. per kwartaal.
+
 Meet elke maand of ChatGPT, Gemini en Google (AI-overzicht) Reviewell **noemen** of **citeren** bij de vragen die klanten echt stellen. Profound meet alleen de VS; dit meet jouw markt.
 
 ## Wanneer
