@@ -38,7 +38,7 @@ Gebaseerd op de Profound-meting van 6–12 nov 2026 (VS/Engels): Reviewell wordt
 ### Vraagt een beslissing of een account
 - **BE/NL-vragenset in Profound:** vereist een betaald plan of credits (regio's zitten niet in de trial). Dat is de belangrijkste meting, want alle cijfers hierboven gaan over de VS.
 - **Echte klantreviews voor Reviewell zelf** op Trustpilot en Google. AI-systemen kijken ook naar de reputatie van de dienstverlener. Vraag het aan alle afgeronde klanten, niet alleen aan tevreden klanten: selectief vragen mag niet volgens Google.
-- **PROFOUND_LOG_TOKEN in Vercel** zetten (Agent Analytics, nog open uit een andere sessie). Dan zie je welke AI-crawlers de nieuwe gids bezoeken.
+- **Agent Analytics** (token staat sinds 17 dec): over een week kijken welke AI-crawlers de nieuwe gids bezoeken.
 
 ## Opnieuw meten
 Over 4–6 weken (eind januari 2027) de twee doelvragen opnieuw stellen. Succes betekent eerst dat reviewell.com **geciteerd** wordt bij de dispute-vraag (ChatGPT), en pas daarna dat Reviewell **genoemd** wordt bij de vendor-vraag.
