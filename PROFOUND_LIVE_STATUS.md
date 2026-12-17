@@ -1,4 +1,15 @@
-# Verified Profound status — updated 2026-11-16
+# Verified Profound status — updated 2026-12-17
+
+## 17 December 2026 — Agent Analytics and brief follow-up
+
+- **Account state (seen in the platform):** Reviewell workspace, getting-started checklist 4/5; the open step was *Agent Analytics installation*. AI features (Aim chat, agents) need a wallet: "Je organisatie heeft een wallet nodig om door te gaan". No credits were used or bought.
+- **Why not the native Vercel route:** the Vercel team is on the Hobby plan; Profound's Vercel route is a Vercel Log Drain. Chosen instead: Profound's *Custom* log integration (`POST https://artemis.api.tryprofound.com/v1/logs/custom`, header `x-api-key`).
+- **Built and live on www.reviewell.com** (reviewell-removal main `575973e`): `proxy.ts` sends one log line per public page request (including robots.txt, llms.txt, sitemap.xml) via `event.waitUntil`, only when `PROFOUND_LOG_TOKEN` is set. Private/token routes are never sent; human IPs are truncated, full IPs only for crawler user agents; the referrer is cut to its origin; only `utm_*`/`ref`/`source` query params are kept. Status code is always 200 (the proxy runs before routing). Public pages no longer run the Supabase session check. The privacy notice lists Profound (version 17 December 2026). 4 new tests; 629/629 tests pass; preview and production checked.
+- **Not active yet:** the owner must copy the log ingestion token (Agent Analytics → www.reviewell.com → Custom → step 2) into Vercel as `PROFOUND_LOG_TOKEN` (production) and redeploy, then press *Nu controleren* (data can take up to 24 h).
+- **Briefs follow-up:** of the 20 briefed URLs, 13 already had FAQPage schema after the December site work. The verified FAQs for `/what-we-cannot-remove` and `/how-we-assess-cases` are now live with FAQPage schema (`984a441`), reworded for the current pay-only-if-removed terms. Still without FAQ: /about, /contact, /engagement-policy, /services (their briefs have open business points). IndexNow sent for 186 URLs.
+- **Google Analytics (GA4) connection:** not done. The site uses Vercel Web Analytics and no GA4; adding GA4 would need a cookie consent change.
+
+# Earlier status — 2026-11-16
 
 ## Latest verified status — 16 November 2026
 
