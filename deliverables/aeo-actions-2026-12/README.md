@@ -6,7 +6,7 @@ Gebaseerd op de Profound-meting van 6–12 nov 2026 (VS/Engels): Reviewell wordt
 |---|---|---|---|
 | 1 | In de bronnen komen (earned / paid) | "Which fake review removal services actually work…?" | Pakket klaar: `01-earned-media.md`. **business.com-artikel is gesponsord door Erase.com.** Mail aan de redacteur klaar, niet verstuurd. |
 | 2 | Gids: welk bewijs Google per regel nodig heeft | "Who can help me dispute fake reviews posted by competitors?" | **LIVE 17 dec 2026** (reviewell-removal main `789d066`, `43fcd2c`) |
-| 3 | YouTube-video voor AI Overviews | idem, AI Overviews | Pakket klaar: `03-youtube-video.md`. Kanaal bestaat nog niet. |
+| 3 | YouTube-video voor AI Overviews | idem, AI Overviews | Kanaal **@REVIEWELL** bestaat (in `sameAs` sinds 18 dec). Geanimeerde video (EN/NL/FR/DE) gebouwd in `reviewell-removal/video/evidence.html`; de stemmen wachten op een nieuwe gcloud-login. |
 
 ## Actie 2: wat er live staat
 - **EN:** https://www.reviewell.com/resources/dispute-fake-google-reviews-from-competitors
@@ -42,3 +42,9 @@ Gebaseerd op de Profound-meting van 6–12 nov 2026 (VS/Engels): Reviewell wordt
 
 ## Opnieuw meten
 Over 4–6 weken (eind januari 2027) de twee doelvragen opnieuw stellen. Succes betekent eerst dat reviewell.com **geciteerd** wordt bij de dispute-vraag (ChatGPT), en pas daarna dat Reviewell **genoemd** wordt bij de vendor-vraag.
+
+## Update 18 dec 2026
+- Gids nu in **4 talen**: FR `/fr/guides/faux-avis-google-concurrent-preuves` (nieuw), DE `/de/ratgeber/wettbewerber-fake-google-bewertung-loeschen` (met tabel). Eén taalgroep voor de vier versies (`lib/guide-groups.ts`). Main `0a6f31a`.
+- De oude EN-gids `/resources/how-to-report-a-fake-google-review` beantwoordt nu een eigen vraag ("is deze review nep?") en verwijst door naar de bewijsgids.
+- **Maandelijkse AI-check:** `monthly-ai-check/`, met 10 vragen (5 EN, 5 NL), `log.csv` en `summary.py`. Eerste meting begin januari 2027.
+- **Platforms en prijzen:** `02-platforms-free-and-paid.md`.
