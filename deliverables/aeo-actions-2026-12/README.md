@@ -55,7 +55,7 @@ Over 4–6 weken (eind januari 2027) de twee doelvragen opnieuw stellen. Succes 
 | YouTube @REVIEWELL | Evidence video EN / NL / FR / DE | https://youtu.be/nPdMOEMHLCc · https://youtu.be/hiSx5sDQxsw · https://youtu.be/xP4bemiz--I · https://youtu.be/aOAKXyQ-ZuA |
 | Medium | "We analysed 210 AI answers about fake reviews" (with table image + EN video) | https://medium.com/@info_37363/we-analysed-210-ai-answers-about-fake-reviews-d469a06ee1f3 |
 | Google Business Profile | Update linking to the guide | (on the profile) |
-| openPR | Press release, submitted 18 Dec; goes live after moderation (business hours) | pending |
-| LinkedIn EN / NL | Articles | pending (user) |
+| openPR | Press release, submitted 18 Dec; goes live after moderation (business hours) | link follows by email |
+| LinkedIn EN / NL | Articles, posted 18 Dec | (on Philippe's profile) |
 
 Check in the monthly AI check (January 2027) whether any of these are cited.
