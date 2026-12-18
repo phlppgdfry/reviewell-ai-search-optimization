@@ -46,7 +46,7 @@ Over 4–6 weken (eind januari 2027) de twee doelvragen opnieuw stellen. Succes 
 ## Update 18 dec 2026
 - Gids nu in **4 talen**: FR `/fr/guides/faux-avis-google-concurrent-preuves` (nieuw), DE `/de/ratgeber/wettbewerber-fake-google-bewertung-loeschen` (met tabel). Eén taalgroep voor de vier versies (`lib/guide-groups.ts`). Main `0a6f31a`.
 - De oude EN-gids `/resources/how-to-report-a-fake-google-review` beantwoordt nu een eigen vraag ("is deze review nep?") en verwijst door naar de bewijsgids.
-- **Maandelijkse AI-check:** `monthly-ai-check/`, met 10 vragen (5 EN, 5 NL), `log.csv` en `summary.py`. Eerste meting begin januari 2027.
+- **Maandelijkse AI-check:** `monthly-ai-check/`, met 10 vragen (5 EN, 5 NL), `log.csv` en `summary.py`. Sinds 17 dec 2026 draait dezelfde check automatisch elke maandag (plus 3 wereldwijde vragen sinds 18 dec; nulmeting 0/30); de handmatige check is nu een steekproef per kwartaal, eerste in januari 2027.
 - **Platforms en prijzen:** `02-platforms-free-and-paid.md`.
 
 ## Published (18 Dec 2026)
