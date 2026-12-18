@@ -48,3 +48,14 @@ Over 4–6 weken (eind januari 2027) de twee doelvragen opnieuw stellen. Succes 
 - De oude EN-gids `/resources/how-to-report-a-fake-google-review` beantwoordt nu een eigen vraag ("is deze review nep?") en verwijst door naar de bewijsgids.
 - **Maandelijkse AI-check:** `monthly-ai-check/`, met 10 vragen (5 EN, 5 NL), `log.csv` en `summary.py`. Eerste meting begin januari 2027.
 - **Platforms en prijzen:** `02-platforms-free-and-paid.md`.
+
+## Published (18 Dec 2026)
+| Where | What | Link |
+|---|---|---|
+| YouTube @REVIEWELL | Evidence video EN / NL / FR / DE | https://youtu.be/nPdMOEMHLCc · https://youtu.be/hiSx5sDQxsw · https://youtu.be/xP4bemiz--I · https://youtu.be/aOAKXyQ-ZuA |
+| Medium | "We analysed 210 AI answers about fake reviews" (with table image + EN video) | https://medium.com/@info_37363/we-analysed-210-ai-answers-about-fake-reviews-d469a06ee1f3 |
+| Google Business Profile | Update linking to the guide | (on the profile) |
+| openPR | Press release, submitted 18 Dec; goes live after moderation (business hours) | pending |
+| LinkedIn EN / NL | Articles | pending (user) |
+
+Check in the monthly AI check (January 2027) whether any of these are cited.
