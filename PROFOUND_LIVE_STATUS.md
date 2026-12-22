@@ -1,4 +1,13 @@
-# Verified Profound status — updated 2026-12-17
+# Verified Profound status — updated 2026-12-22
+
+## 22 December 2026 — Dec-18 product update put to use
+
+- **Google Search Console connected** (Integraties → Google Search Console; read-only, accounts info@reviewell.com and the owner's Gmail). The Pages table now shows Google AI clicks and impressions per page. First 7 days: Google AI impressions home 10, /resources 7, /nl 5, /de 2, /about 1, /faq 1; Google AI clicks 0 everywhere.
+- **Context Manager complete without credits.** Edited by hand: Company Overview, ICP (worldwide), Features and Services, Pricing and Packaging, and the personal context (it wrongly framed Reviewell as a competitor). Empty records filled via *Brand Context toevoegen* → upload → *In plaats daarvan tekst plakken*, limited to one brand record each: Concurrent (1/3), Strategie (3/3), Uitvoering (2/3). Sources: [`deliverables/profound-context-2026-12/`](./deliverables/profound-context-2026-12/).
+- **One Brand Kit, "Reviewell"**, built from the live site (fonts Space Grotesk/Inter/JetBrains Mono, logos, colours), then completed: region *Worldwide (outside the EU)*, product lines Google Review Monitoring (€29/month), Reputation audit (free / €199–€299) and Reputation & Reply Pack (€149). The outdated November kit (casework "from €299", Belgium only) was deleted with owner OK.
+- **Not possible:** Personal Agent Experience (Enterprise only, needs the Profound Pixel and cookie consent); *Gebruik context in AI-marketeer* and Aim need a wallet (0 credits).
+
+## 17 December 2026 — Agent Analytics and brief follow-up
 
 ## 17 December 2026 — Agent Analytics and brief follow-up
 
